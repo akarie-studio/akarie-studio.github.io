@@ -170,7 +170,9 @@ button[data-r]:disabled{-webkit-text-stroke:0}
 #msg .tapgo{display:inline-block;margin-top:6px;padding:6px 24px 13px;border:3px solid var(--ink);border-radius:18px;background:linear-gradient(var(--go-hi),var(--go) 46%);color:#fff;font:400 19px/1.3 "Mochiy Pop One","Hiragino Sans",sans-serif;-webkit-text-stroke:.22em var(--go-lo);paint-order:stroke fill;box-shadow:inset 0 2px 0 #ffffffa0,inset 0 -7px 0 var(--go-lo),0 4px 0 var(--ink);animation:tg .8s infinite alternate ease-in-out}@keyframes tg{to{transform:scale(1.04)}}@media(prefers-reduced-motion:reduce){#msg .tapgo{animation:none}}
 .paused #cv{filter:blur(16px) brightness(.8)}#pc p.sm{font-size:13px;margin:-4px 0 6px}
 
-#splash #tapst{position:absolute;z-index:3;left:50%;translate:-50% 0;top:calc(47vh + var(--st)*.5);width:max-content;padding:10px 30px 18px;white-space:nowrap;animation:tg .8s infinite alternate ease-in-out}#splash #tapst:active{animation:none}@media(max-height:460px){#splash #tapst{left:28%;top:74vh}}@media(prefers-reduced-motion:reduce){#splash #tapst{animation:none}}</style></head><body>
+#splash #tapst{position:absolute;z-index:3;left:50%;translate:-50% 0;top:calc(47vh + var(--st)*.5);width:max-content;padding:10px 30px 18px;white-space:nowrap;animation:tg .8s infinite alternate ease-in-out}#splash #tapst:active{animation:none}@media(max-height:460px){#splash #tapst{left:28%;top:74vh}}@media(prefers-reduced-motion:reduce){#splash #tapst{animation:none}}
+#msg .big.gn{background:var(--gain);color:var(--gain-on)}#msg .big.nt{background:var(--night)}.itm{display:flex;gap:8px;margin:0 0 6px}.itm span{flex:1;background:#fff;border:2.500px solid var(--lock-lo);border-radius:14px;padding:8px 4px 6px;font-size:14px}.itm i{display:grid;place-items:center;width:50px;height:50px;margin:0 auto 4px;border-radius:50%;border:4px solid var(--ink);font:400 20px/1 "Mochiy Pop One",sans-serif;color:#fff;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}.itm .gn{background:var(--gain)}.itm .nt{background:var(--night);font-size:15px}
+</style></head><body>
 <div id="splash"><i class="mn"></i><canvas id="logo" role="img" aria-label="魔王が起きるまで"></canvas><p>45秒で なにができる？</p><div class="sc"><b class="z">Z</b><b class="z">z</b><b class="z">z</b><img id="sk" alt=""><img id="sh" alt=""><img id="ss" alt=""></div></div>
 <canvas id="cv" aria-label="ゲーム画面"></canvas>
 <div id="hud"><p><span id="kn"></span> <b id="kk"></b></p><span id="sec" class="n">45.0</span><div id="bar"><i id="fill"></i></div></div>
@@ -931,17 +933,21 @@ function setup(i,d=false){if(!d&&i>=FREE&&hearts()<1){n=i;daily=false;home(true)
  // よく使う字の書体を先に読む
  document.fonts?.load('20px "Mochiy Pop One"','0123456789+×-秒勝てる！うさいあつむにゃれんへし').catch(()=>{})}
 // れんしゅう：時計を止めたまま、1つできるごとに次を教える
-function practice(){pickSong(0);setup(0);const st={...g.st,king:'れんしゅう',goal:20};g=newGame(st,{},3);g.trees=[];g.spots=[];g.items=[];g.y=1010;
+function practice(){pickSong(0);setup(0);const st={...g.st,king:'れんしゅう',goal:40};g=newGame(st,{},3);g.trees=[];g.spots=[];g.items=[];g.y=1010;
  g.mobs=[['sheep',610,800,3],['sock',800,650,5],['bear',690,490,12]].map(([kind,x,y,v],i)=>({x,y,v,kind,r:27+i*4,q:i/3,dir:i*2,ph:i,face:i%2?-1:1}));
- shown=g.p;cam.x=g.x;cam.y=g.y-30;tut={x:g.x,y:g.y,s:'',hit:0};$('kn').textContent='れんしゅう';$('kk').textContent='20';$('msg').className='coach';$('skip').hidden=false;$('back').hidden=true;coach()}
+ shown=g.p;cam.x=g.x;cam.y=g.y-30;tut={x:g.x,y:g.y,s:'',hit:0};$('kn').textContent='れんしゅう';$('kk').textContent='40';$('msg').className='coach';$('skip').hidden=false;$('back').hidden=true;coach()}
 function coach(){const near=f=>g.mobs.filter(f).sort((a,b)=>Math.hypot(a.x-g.x,a.y-g.y)-Math.hypot(b.x-g.x,b.y-g.y))[0],blue=near(m=>m.v<=g.p),red=near(m=>m.v>g.p);let s,h,p,t=null;
  if(!g.kills&&Math.hypot(g.x-tut.x,g.y-tut.y)<90&&!tut.moved){s='move';h=touch?'なぞった方へ 走るよ':'カーソルの方へ 走るよ';p=touch?'行きたい場所を <b>タップ</b>しても 走るよ':'クリックしてから カーソルを動かそう（矢印キーでもOK）'}
  else{tut.moved=true;if(!g.kills){s='blue';h='<span class="big">青い数字</span>には 勝てる！';p=touch?'ぶつかるか タップして たおそう':'ぶつかって たおそう';t=blue}
- else if(g.p>=g.K){s='king';h=`${g.p} まで育った！`;p=`魔王の ${g.K} より大きい。<br>寝てるうちに ぶつかれ！`;t={x:g.kx,y:g.ky-120,r:0}}
+ else if(g.p>=g.K){s='king';h=`${g.p} まで育った！`;p=`魔王の ${g.K}より 大きい。<br>寝てるうちに ぶつかれ！`;t={x:g.kx,y:g.ky-120,r:0}}
+ 
+ // 落ちているもの：1つずつ置いて、ひろってもらう
+ else if(!blue&&!red){let i=g.items[0];if(!i){const k=tut.put?'x2':'zz';tut.put=1;i={x:g.x<700?g.x+150:g.x-150,y:Math.max(470,Math.min(900,g.y+40)),k};g.items.push(i);spark(i.x,i.y,'#fff',12)}const k=i.k;s=k;t={x:i.x,y:i.y,r:26};
+  if(k=='zz'){h='<span class="big nt">+3秒</span>を ひろおう';p='魔王の ねむりが 3秒 のびる。<br>上の 残り時間が ふえるよ'}else{h='<span class="big gn">×2</span>を ひろおう';p='自分の数字が 2倍に なる！<br>大きく育ってから ひろうと おとく'}}
  else if(red){s='red';h='<span class="big bad">赤い数字</span>には まだ勝てない';p=tut.hit?'いたっ！ 本番では 2秒へるよ。<br>先に 青をたおそう':`たおした数字が 足されて ${g.p} になった。<br>もう1体 青をたおそう`;t=blue}
  else{s='turn';h='赤が <span class="big">青</span>に 変わった！';p='もう勝てる。ぶつかろう';t=blue}}
  tut.t=t;const key=s+tut.hit+g.p;if(tut.s!==key){if(tut.s&&!tut.s.startsWith(s))se('good');tut.s=key;$('mh').innerHTML=h;$('mp').innerHTML=p}$('msg').hidden=false}
-function practiceDone(){S.tut=true;save();$('skip').hidden=$('msg').hidden=true;$('msg').className='';const more=S.open>0;tut=null;popup('done','できた！',`<img class="pi" alt="" src="${heroPic(2)}"><p>本番は <b>45秒</b>。<br>時間がくると 魔王が起きちゃう。<br>その前に 大きくなって たおそう！</p>`,[[more?'地図へもどる':'ステージ1へ',()=>{$('pop').hidden=true;more?home():setup(0)},'go'],['もういちど れんしゅう',()=>practice()]])}
+function practiceDone(){S.tut=true;save();$('skip').hidden=$('msg').hidden=true;$('msg').className='';const more=S.open>0;tut=null;popup('done','できた！',`<img class="pi" alt="" src="${heroPic(2)}"><p>本番は <b>45秒</b>。<br>時間がくると 魔王が起きちゃう。<br>その前に 大きくなって たおそう！</p><div class="itm"><span><i class="gn">×2</i>数字が 2倍</span><span><i class="nt">+3秒</i>時間が ふえる</span></div>`,[[more?'地図へもどる':'ステージ1へ',()=>{$('pop').hidden=true;more?home():setup(0)},'go'],['もういちど れんしゅう',()=>practice()]])}
 const start=()=>{wakeAudio();if(g.state=='ready'){g.state=tut?'run':'count';g.cd=3;if(usesHeart()&&!paid){paid=true;addHeart(-1)}$('msg').hidden=!tut;$('back').hidden=true;se(tut?'go':'tick')}};
 // 3・2・1・スタート。数えている間に決めた向きや行き先へ、スタートと同時に走りだす
 const count=dt=>{const a=Math.ceil(g.cd);g.cd-=dt;const b=Math.ceil(g.cd);if(g.cd<=0){g.state='run';fx.push({t:0,d:.8,x:g.x,y:g.y-130,vy:-30,tx:'スタート！',s:46,c:'#ffdf4d'});se('go');if(!inp.mouse)dash()}else if(b<a)se('tick')};
@@ -984,7 +990,7 @@ function events(){tell();for(const e of g.ev){
  if(e.k=='kill'){const m=e.m;pop=1;stop=.035;fx.push({t:0,d:.6,mob:m,x:m.x,y:m.y,vx:(m.x-g.x)*5,vy:-330});fx.push({t:0,d:.8,x:m.x+(m.x<g.x?-34:34),y:m.y+6,vy:-46,tx:'+'+m.v,s:22+Math.min(16,m.v/g.p*30)});spark(m.x,m.y,'#fff');se('kill',e.combo);
   if(e.combo>=4)fx.push({t:0,d:.6,x:g.x,y:g.y+48,vy:20,tx:e.combo+'れんぞく！',s:18,c:'#ffdf4d'})}
  if(e.k=='hurt'){if(tut)tut.hit=1;shake=calm?0:1;fx.push({t:0,d:1,x:e.x,y:e.y-70,vy:-40,tx:e.why+' -'+e.sec+'秒',s:24,c:'#ff8b7c'});se('hurt');$('hud').animate?.([{transform:'translateX(calc(-50% - 7px))'},{transform:'translateX(calc(-50% + 7px))'},{transform:'translateX(-50%)'}],{duration:180})}
- if(e.k=='item'){pop=1.6;const z=e.i.k=='zz';fx.push({t:0,d:1,x:e.i.x,y:e.i.y-40,vy:-50,tx:z?'+3秒':'×2',s:34,c:z?'#9fe0ff':'#ffdf4d'});spark(e.i.x,e.i.y,'#ffc83d',16);se(z?'zz':'x2')}
+ if(e.k=='item'){if(tut&&e.i.k=='zz')g.max+=3;pop=1.6;const z=e.i.k=='zz';fx.push({t:0,d:1,x:e.i.x,y:e.i.y-40,vy:-50,tx:z?'+3秒':'×2',s:34,c:z?'#9fe0ff':'#ffdf4d'});spark(e.i.x,e.i.y,'#ffc83d',16);se(z?'zz':'x2')}
  if(e.k=='boost'){fx.push({t:0,d:.6,x:g.x,y:g.y-70,vy:-40,tx:'ぷるん！',s:22,c:'#b9ffb0'});se('boost')}
  if(e.k=='warp'){cam.x=g.x;cam.y=g.y-30;inp.to=null;spark(g.x,g.y,'#fff',18);se('warp')}
  if(e.k=='open'){fx.push({t:0,d:1.4,x:g.x,y:g.y-110,vy:-20,tx:'柵がひらいた！',s:30,c:'#ffdf4d'});se('open')}
