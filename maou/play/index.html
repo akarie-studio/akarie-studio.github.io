@@ -273,11 +273,11 @@ knight:f=>[B('M46 98Q20 130 24 182q18-10 34 2 40-14 84 0 16-12 34-2 4-52-22-84z'
 // 育つと、ねまき＋まくら → なべかぶと＋木の剣 → 星のよろい＋星の剣 に変わる
 // ph：歩きの位相（0〜2π）、-1 で立ち姿。side=1 は横へ進むとき（顔が進む方へ寄る）。いつも顔が見える向きで描く
 const RT=(a,x,y,s,dx=0,dy=0)=>`<g transform="translate(${dx.toFixed(1)} ${dy.toFixed(1)}) rotate(${a.toFixed(1)} ${x} ${y})">${s}</g>`;
-const hero=(lv,ph=-1,side=0)=>{const mv=ph<0?0:1,S=mv*Math.sin(ph),C=mv*Math.cos(ph),L2=mv*Math.cos(2*ph-1.5),L1=mv*Math.cos(ph-.8),up=-13-Math.abs(C)*8,sw=C*6+(side?mv*3:0),fx=side*8,f=['#e9b376','#b97a45'],fd='#8a5330',cr=['#fff1da','#e6c7a0'],c=[['#6fb4f2','#3f7fc4'],['#6fb4f2','#3f7fc4'],['#ffd75a','#cf9222']][lv];
+const hero=(lv,ph=-1,side=0)=>{const mv=ph<0?0:1,S=mv*Math.sin(ph),C=mv*Math.cos(ph),L2=mv*Math.cos(2*ph-1.5),L1=mv*Math.cos(ph-.8),up=-8-Math.abs(C)*3.2,sw=C*3.2+(side?mv*2:0),fx=side*8,f=['#e9b376','#b97a45'],fd='#8a5330',cr=['#fff1da','#e6c7a0'],c=[['#6fb4f2','#3f7fc4'],['#6fb4f2','#3f7fc4'],['#ffd75a','#cf9222']][lv];
  const tail=[ // しっぽ：毛先のギザギザとしま
  B('M58 164Q26 176 8 156l8-2Q-6 136 0 112l7 5Q0 90 18 74l3 8q10-14 28-8 10 14 4 34-6 18 14 30z',...f,{o:[-6,-6],in:P('M30 82Q14 116 48 156','none',13,fd)+P('M12 108l8 6M10 134l10 2M22 156l8-6M44 92l-6 6M46 112l-8 2','none',3.5,'#a56a3a')})
  +(lv?B('M62 118Q26 134 18 184q12-10 22-2 8-10 20-1 12-10 24-3l12-52z',lv>1?'#ff5f7a':'#ffa53d',lv>1?'#a92648':'#c9641a',{o:[-6,-5],in:P('M50 138q-12 18-14 38M66 140q-8 18-8 36','none',4,lv>1?'#c93a5c':'#dd7a24')}):'')
- ].join(''),legs=[[72,0],[126,Math.PI]].map(([x,o])=>{const s=mv*Math.sin(ph+o),l=mv*Math.max(0,Math.cos(ph+o)),fxx=x+s*(side?17:5),y=-l*15,cl=lv>1?'#ffe08a':c[0];return limb(`M${x} 158Q${x+l*5} ${168+y*.4} ${fxx} ${176+y}`,cl,19)+RT(-s*(side?16:4),fxx,184,B(`M${fxx-21} 187q-3-23 20-23t23 23q-2 9-22 9t-21-9z`,lv>1?'#f3f0ff':'#ff8fa8',lv>1?'#a79fd6':'#c9557a',{o:[-4,-4]})+P(`M${fxx-8} 176v8M${fxx+5} 176v8`,'none',3.5),0,y)}).join(''),
+ ].join(''),legs=[[79,0],[121,Math.PI]].map(([x,o])=>{const s=mv*Math.sin(ph+o),l=mv*Math.max(0,Math.cos(ph+o)),X=x+s*(side?8:2),y=-l*6,w=lv>1;return RT(-s*(side?9:2),X,184,B(`M${X-18} 179q-1-16 18-16t18 16q0 9-18 9t-18-9z`,w?'#f6f3ff':'#ff9db3',w?'#b3abdf':'#d9688a',{o:[-3,-4]})+F(E(X-6,171,5.5,3),'#fff',.6),0,y)}).join(''),
  item=''
  // 右手の持ち物
  +(lv==0?B('M146 128q-14-32 2-58 24-14 46 4 10 30-6 58-22 8-42-4z','#fffaf0','#cdd3ea',{o:[-5,-5],in:P('M150 84q20 8 42 0M146 104q22 8 46 2','none',5,'#8fc4ff')+star(170,94,8,'#ffb0c4')+P('M156 74l6 6M184 74l-5 6M154 122l6-5M184 124l-5-6','none',3.5,'#b5bbd8')})
@@ -304,8 +304,8 @@ const hero=(lv,ph=-1,side=0)=>{const mv=ph<0?0:1,S=mv*Math.sin(ph),C=mv*Math.cos
   :lv==1?B('M30 62Q32-4 100-6t70 68q-70-20-140 0z','#a9bccb','#63778b',{o:[-8,-7],in:P('M52 48q10-8 22-10M140 26l8 12M60 22l6 8','none',4,'#5c6f82')})+hi('M50 40q8-26 34-32',8)+limb('M26 64q74-24 148 0','#dbe6ee',10)+F(E(48,58,3.5)+E(100,51,3.5)+E(152,58,3.5),'#4d5d70')+limb('M176 50h26','#4a4560',9)+P('M192 50h1','none',4,'#fff')+limb('M88 6q0-9 12-9t12 9','#5a5470',4)
   :B('M44 38Q8 36-4 2q32-4 58 18zM156 38q36-2 48-36-32-4-58 18z','#fff','#bccbec',{o:[-4,-4],in:P('M8 10q18 4 32 16M14 22q12 2 22 8M192 10q-18 4-32 16M186 22q-12 2-22 8','none',3.5,'#9fb2dc')})+B('M28 68Q28-2 100-4t72 72q-24-14-42-8l-30 16-30-16q-18-6-42 8z','#ffe08a','#cf9222',{o:[-8,-7],in:P('M54 58q4-34 26-52M146 58q-4-34-26-52','none',4,'#b57a17')})+hi('M44 44q8-28 30-38',8,.8)+P('M30 66q24-12 40-6l30 16 30-16q16-6 40 6','none',5,'#fff3c4')+B('M100 8l8 17 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2z','#ff5f7a','#b8325a',{o:[-3,-3]})+hi('M96 22l-6 7',4,.8))
 ;
- const top=RT(L1*7+L2*3,58,150,tail)+(lv?'':RT(L1*4,150,130,item))+body+RT(S*26,60,140,handL)+RT(lv?-S*13:-S*20,140,138,(lv?item:'')+handR)
- +RT(-sw*.55+L1*2.5,100,140,ears+face+`<g transform="translate(${fx} ${-side})">${eyes}</g>`+hige+hat,0,L2*2);
+ const top=RT(L1*4+L2*2,58,150,tail)+(lv?'':RT(L1*4,150,130,item))+body+RT(S*11,60,140,handL)+RT(-S*8,140,138,(lv?item:'')+handR)
+ +RT(-sw*.5+L1*1.2,100,140,ears+face+`<g transform="translate(${fx} ${-side})">${eyes}</g>`+hige+hat,0,L2*1.1);
  return wrapH(legs+RT(sw,100,178,top,0,up))};
 const wrapH=s=>`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="252" viewBox="-28 -46 256 252"><g fill="none" stroke="#33202e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${s}</g></svg>`;
 // ── 魔王 6体 ──
@@ -1092,7 +1092,7 @@ function draw(){const c=GR[g.st.a],tw=g.st.twist,vis=(x,y,m=110)=>Math.abs(x-cam
 // 曲：少し先の音まで予約する。小節の頭で残り時間を見て展開を決める
 function music(){if(!band||S.mute||g.state!='run')return;const t=AC.currentTime;if(nextT<t-.05)nextT=t+.03;while(nextT<t+.12){if(stp%16==0)bar=tut?2+(stp/16|0)%8:barOf(g.time);band(bar,stp%16,nextT,can);nextT+=ST;stp++}}
 function tick(dt){music();now+=dt;pop=Math.max(0,pop-dt*5);shake=Math.max(0,shake-dt*3.5);
- if(stop>0){stop-=dt}else{if(g.state=='count')count(dt);const[ix,iy]=g.state=='run'?dirOf():[0,0];if(g.state=='run'){g.view={x:cam.x,y:cam.y+45/sc,w:vw/2/sc,h:(vh/2-45)/sc};step(g,dt,ix,iy);if(tut){g.time=g.max;if(g.state=='run')coach();else $('msg').hidden=true}{const v=Math.hypot(g.vx,g.vy);if(v>40&&g.stun<=0){const a=Math.abs(g.vx)/v;hd=a>(hd?.35:.5)?1:0;if(Math.abs(g.vx)>40)hf=g.vx<0?-1:1;hph+=Math.min(26,v*.078*(82/(72+46*Math.min(1,Math.log(g.p/5)/Math.log(g.K/5)))))*dt}}walk+=dt;
+ if(stop>0){stop-=dt}else{if(g.state=='count')count(dt);const[ix,iy]=g.state=='run'?dirOf():[0,0];if(g.state=='run'){g.view={x:cam.x,y:cam.y+45/sc,w:vw/2/sc,h:(vh/2-45)/sc};step(g,dt,ix,iy);if(tut){g.time=g.max;if(g.state=='run')coach();else $('msg').hidden=true}{const v=Math.hypot(g.vx,g.vy);if(v>40&&g.stun<=0){const a=Math.abs(g.vx)/v;hd=a>(hd?.35:.5)?1:0;if(Math.abs(g.vx)>40)hf=g.vx<0?-1:1;hph+=Math.min(15,v*.056*(82/(72+46*Math.min(1,Math.log(g.p/5)/Math.log(g.K/5)))))*dt}}walk+=dt;
   const gr=Math.log(g.p/5)/Math.log(g.K/5),fm=gr<.4?0:gr<.8?1:2;if(fm>form){form=fm;pop=2;stop=.09;spark(g.x,g.y-30,'#ffdf4d',22);fx.push({t:0,d:1,x:g.x,y:g.y+50,vy:10,tx:'へんしん！',s:26,c:'#ffdf4d'});se('form')}
   if(can&&g.p<g.K)can=false;if(!can&&g.p>=g.K){can=true;fx.push({t:0,d:1.4,x:g.x,y:g.y-120,vy:-20,tx:'魔王に勝てる！',s:32,c:'#ffdf4d'});se('can')}}events()}
  shown+=(g.p-shown)*Math.min(1,dt*14);
