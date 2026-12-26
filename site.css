@@ -269,3 +269,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 /* 英語のページ */
 :lang(en) .logo-text.long { font-size: clamp(2.2rem, 5.6vw, 3.5rem); }
 :lang(en) .btn { letter-spacing: 0; }
+
+/* operator info */
+.org { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; max-width: 640px; margin: 24px auto 0; text-align: left; font-size: .95rem; }
+.org dt { font-weight: 700; }
+.org dd { margin: 0; }
