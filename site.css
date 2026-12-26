@@ -241,7 +241,7 @@ h1, h2, h3, .lead { word-break: auto-phrase; text-wrap: balance; }
 .plans.three .btn { display: block; margin-top: 12px; padding-inline: 10px; }
 .plans.three .name { font-size: 1.15rem; }
 @media (max-width: 760px) { .plans.three { grid-template-columns: 1fr; } }
-.parade img[src$=".svg"], .jumpers img[src$=".svg"] { align-self: flex-end; }
+.parade img, .jumpers img { align-self: flex-end; }
 .bar nav a, footer a { display: inline-flex; align-items: center; min-height: 44px; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #1f6a9e; outline-offset: 3px; }
 @media (max-width: 600px) { .parade { gap: 2px; } .parade img { flex: none; width: calc((100vw - 34px) / 6); } }
