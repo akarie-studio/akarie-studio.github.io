@@ -97,7 +97,7 @@ button.go{width:100%;font-size:23px;background:var(--red);color:#fff;box-shadow:
 @media(max-height:460px){#msg{right:auto;padding:0 10px;bottom:10px}#msg h1{font-size:17px}#msg p{font-size:14px}}
 @media(max-height:700px){#vs img{height:64px}#card h2{font-size:24px}#stars svg{width:32px}.lab{margin-top:8px}}
 #splash{position:fixed;inset:0;z-index:9;overflow:hidden;text-align:center;color:#fff;background:radial-gradient(circle 2px at 12% 14%,#fff 98%,#0000),radial-gradient(circle 3px at 84% 9%,#ffe9a8 98%,#0000),radial-gradient(circle 2px at 68% 42%,#fff 98%,#0000),radial-gradient(circle 3px at 22% 46%,#ffe9a8 98%,#0000),radial-gradient(circle 2px at 92% 34%,#fff 98%,#0000),radial-gradient(circle 2px at 38% 6%,#fff 98%,#0000),linear-gradient(#3b3f9c,#7b63c9 48%,#f7a3b8 82%);transition:opacity .45s}
-#splash.out{opacity:0;pointer-events:none}
+#splash>*{transition:opacity .25s}#splash.wait>*{opacity:0}#splash.out{opacity:0;pointer-events:none}
 #splash::after{content:"";position:absolute;left:-20%;right:-20%;bottom:-14vh;height:36vh;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 40% 0,#a9e070,#62b04a 70%)}
 #splash .mn{position:absolute;right:9%;top:calc(6% + var(--st));width:64px;height:64px;border-radius:50%;box-shadow:inset -16px -8px 0 0 #ffe27a;transform:rotate(18deg)}
 #logo{position:relative;display:block;margin:calc(12vh + var(--st)) auto 0;width:min(90vw,54.5vh,534px);aspect-ratio:600/286;will-change:transform}#splash p{position:relative;margin:1.4vh 0 0;font-size:min(5vw,20px)}
@@ -169,7 +169,8 @@ button[data-r]:disabled{-webkit-text-stroke:0}
 /* はじめの札の中の「タップでスタート」 */
 #msg .tapgo{display:inline-block;margin-top:6px;padding:6px 24px 13px;border:3px solid var(--ink);border-radius:18px;background:linear-gradient(var(--go-hi),var(--go) 46%);color:#fff;font:400 19px/1.3 "Mochiy Pop One","Hiragino Sans",sans-serif;-webkit-text-stroke:.22em var(--go-lo);paint-order:stroke fill;box-shadow:inset 0 2px 0 #ffffffa0,inset 0 -7px 0 var(--go-lo),0 4px 0 var(--ink);animation:tg .8s infinite alternate ease-in-out}@keyframes tg{to{transform:scale(1.04)}}@media(prefers-reduced-motion:reduce){#msg .tapgo{animation:none}}
 .paused #cv{filter:blur(16px) brightness(.8)}#pc p.sm{font-size:13px;margin:-4px 0 6px}
-</style></head><body>
+
+#splash #tapst{position:absolute;z-index:3;left:50%;translate:-50% 0;top:calc(47vh + var(--st)*.5);width:max-content;padding:10px 30px 18px;white-space:nowrap;animation:tg .8s infinite alternate ease-in-out}#splash #tapst:active{animation:none}@media(max-height:460px){#splash #tapst{left:28%;top:74vh}}@media(prefers-reduced-motion:reduce){#splash #tapst{animation:none}}</style></head><body>
 <div id="splash"><i class="mn"></i><canvas id="logo" role="img" aria-label="魔王が起きるまで"></canvas><p>45秒で なにができる？</p><div class="sc"><b class="z">Z</b><b class="z">z</b><b class="z">z</b><img id="sk" alt=""><img id="sh" alt=""><img id="ss" alt=""></div></div>
 <canvas id="cv" aria-label="ゲーム画面"></canvas>
 <div id="hud"><p><span id="kn"></span> <b id="kk"></b></p><span id="sec" class="n">45.0</span><div id="bar"><i id="fill"></i></div></div>
@@ -904,8 +905,14 @@ $('sk').src=uri(kingSvg(0,0));$('sh').src=heroPic(0);$('ss').src=uri(mobSvg('she
 const drawLogo=()=>{const c=$('logo');if(!c)return;const k=Math.min(3,devicePixelRatio||1);c.width=600*k;c.height=286*k;const x=c.getContext('2d');x.scale(k,k);x.textAlign='center';x.lineJoin=x.lineCap='round';x.font='100px "Mochiy Pop One","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif';const L=[['魔王が',300,122,'#ffe27a'],['起きるまで',300,238,'#fff']];
  for(const[w,s,dy]of[[34,'#2e1c4d',8],[34,'#4a2f6e',0]]){x.lineWidth=w;x.strokeStyle=s;for(const[t,X,Y]of L)x.strokeText(t,X,Y+dy)}for(const[t,X,Y,f]of L){x.fillStyle=f;x.fillText(t,X,Y)}};
 {const f=document.fonts?.load('100px "Mochiy Pop One"','魔王が起きるまで');f?f.then(drawLogo,drawLogo):drawLogo()}
-const endSplash=()=>{const s=$('splash');if(!s||s.className)return;s.className='out';setTimeout(()=>s.remove(),500)};
-const splash=skip=>{if(skip)return $('splash').remove();const wait=t=>new Promise(r=>setTimeout(r,t));Promise.all([wait(1900),Promise.race([wait(4000),Promise.all([...document.querySelectorAll('#splash img')].map(i=>i.decode().catch(()=>{})).concat(document.fonts?.ready||[]))])]).then(endSplash);wait(500).then(()=>$('splash')?.addEventListener('pointerdown',endSplash))};
+const endSplash=()=>{const s=$('splash');if(!s||s.className=='out')return;s.className='out';setTimeout(()=>s.remove(),500)};
+// iPhoneのアプリでは、上の余白の大きさが起動の少しあとに決まる。決まるまで題名を見せず、位置がずれて見えないようにする
+const settle=()=>new Promise(ok=>{const s=$('splash');if(!window.webkit?.messageHandlers?.gc)return ok();s.classList.add('wait');const m=document.createElement('i');m.style.cssText='position:absolute;visibility:hidden;padding-top:env(safe-area-inset-top,0px)';s.append(m);const t0=performance.now();let last=-1,same=0;const f=()=>{const h=m.offsetHeight;same=h==last?same+1:0;last=h;if(h>0&&same>4||performance.now()-t0>900){m.remove();s.classList.remove('wait');ok()}else requestAnimationFrame(f)};f()});
+const splash=skip=>{if(skip)return $('splash').remove();const ready=settle();const wait=t=>new Promise(r=>setTimeout(r,t));Promise.all([ready.then(()=>wait(1800)),Promise.race([wait(4000),Promise.all([...document.querySelectorAll('#splash img')].map(i=>i.decode().catch(()=>{})).concat(document.fonts?.ready||[]))])]).then(()=>{if(!$('splash'))return;
+ // ブラウザは、押して離すまで音を出せない。なぞるだけだと鳴らないままになるので、題名の画面で1回押してもらう
+ // アプリでは押さなくても音が出るので、そのまま始まる
+ if(AC&&AC.state=='running'||location.hash=='#test')return endSplash();
+ const b=document.createElement('button');b.id='tapst';b.className='go';b.dataset.r='go';b.textContent=touch?'タップで スタート':'クリックで スタート';$('splash').append(b);$('splash').addEventListener('click',()=>{wakeAudio();endSplash()})});try{wakeAudio()}catch(e){}};
 // 音
 let AC=null,tour=null,tN=0,tS=0,tB=0,band=null,mus=null,nextT=0,stp=0,bar=0;
 let sfx=null;const se=(k,x)=>{if(sfx&&!S.mute)sfx(k,x)};
@@ -1136,7 +1143,7 @@ function draw(){const c=GR[g.st.a],tw=g.st.twist,vis=(x,y,m=110)=>Math.abs(x-cam
 function music(){if(!band||S.mute)return;const t=AC.currentTime;
  // 地図では、のんびりした曲をくり返す。地図を開くたびに頭から
  if($('home').hidden)tN=tS=0;else if($('ad').hidden){if(tN<t-.05)tN=t+.06;while(tN<t+.15){tB=(tS>>3)%TOUR.length;tour(tB,tS%8,tN);tN+=MB/2;tS++}return}
- if(g.state!='run')return;if(nextT<t-.05)nextT=t+.03;while(nextT<t+.12){if(stp%16==0)bar=tut?2+(stp/16|0)%8:barOf(g.time);band(bar,stp%16,nextT,can);nextT+=ST;stp++}}
+ if(g.state!='run'&&!(tut&&g.state=='ready'))return;if(nextT<t-.05)nextT=t+.03;while(nextT<t+.12){if(stp%16==0)bar=tut?2+(stp/16|0)%8:barOf(g.time);band(bar,stp%16,nextT,can);nextT+=ST;stp++}}
 function tick(dt){music();now+=dt;pop=Math.max(0,pop-dt*5);shake=Math.max(0,shake-dt*3.5);
  if(stop>0){stop-=dt}else{if(g.state=='count')count(dt);const[ix,iy]=g.state=='run'?dirOf():[0,0];if(g.state=='run'){g.view={x:cam.x,y:cam.y+45/sc,w:vw/2/sc,h:(vh/2-45)/sc};step(g,dt,ix,iy);if(tut){g.time=g.max;if(g.state=='run')coach();else $('msg').hidden=true}{const v=Math.hypot(g.vx,g.vy);if(v>40&&g.stun<=0){const a=Math.abs(g.vx)/v;hd=a>(hd?.35:.5)?1:0;if(Math.abs(g.vx)>40)hf=g.vx<0?-1:1;hph+=Math.min(15,v*.056*(82/(72+46*Math.min(1,Math.log(g.p/5)/Math.log(g.K/5)))))*dt}}walk+=dt;
   const gr=Math.log(g.p/5)/Math.log(g.K/5),fm=gr<.4?0:gr<.8?1:2;if(fm>form){form=fm;pop=2;stop=.09;spark(g.x,g.y-30,'#ffdf4d',22);fx.push({t:0,d:1,x:g.x,y:g.y+50,vy:10,tx:'へんしん！',s:26,c:'#ffdf4d'});se('form')}
