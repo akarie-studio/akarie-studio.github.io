@@ -195,6 +195,8 @@ h3 { font-weight: 800; }
 
 /* support + footer */
 .support { max-width: 760px; text-align: center; }
+.support .follow { margin-top: 14px; }
+.support .follow a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; }
 .support .mail { font-size: 1.1rem; font-weight: 800; word-break: break-all; }
 footer { border-top: 2px solid var(--line); padding: 24px 0 40px; font-size: .9rem; color: var(--muted); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; }
