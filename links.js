@@ -9,5 +9,7 @@ window.AKARIE_LINKS = {
 };
 document.querySelectorAll('[data-link]').forEach(function (a) {
   var url = window.AKARIE_LINKS[a.dataset.link];
+  // 英語のページからは、体験版を英語で開く
+  if (url && a.dataset.link === 'demo' && document.documentElement.lang === 'en') url += '?lang=en';
   if (url) { a.href = url; a.textContent = a.dataset.label; a.classList.remove('soon'); }
 });
