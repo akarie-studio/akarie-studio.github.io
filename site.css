@@ -280,3 +280,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .org-box .org { margin: 12px 0 0; max-width: none; }
 @media (max-width: 520px) { .org-box .org { grid-template-columns: 1fr; gap: 0; } .org-box .org dd { margin-bottom: 8px; } }
 .nw { white-space: nowrap; }
+.info-page { min-height: 60vh; }
+.info-page .org-box .org { margin-top: 0; }
+.info-page .back { text-align: center; margin-top: 28px; }
+.bar.solo .lang-pick { margin-left: auto; }
