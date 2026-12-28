@@ -286,3 +286,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .info-page .org-box .org { margin-top: 0; }
 .info-page .back { text-align: center; margin-top: 28px; }
 .bar.solo .lang-pick { margin-left: auto; }
+
+/* プライバシーポリシー、特定商取引法にもとづく表示 */
+.legal { text-align: left; padding: 24px 28px 28px; }
+.legal h3 { margin: 30px 0 0; }
+.legal p { margin: 10px 0 0; line-height: 1.9; overflow-wrap: anywhere; }
+.legal > p:first-child { margin-top: 0; }
+.legal a { color: var(--orange-d); }
+.info-page .legal .org { margin-top: 20px; grid-template-columns: 11em 1fr; gap: 12px 20px; line-height: 1.8; }
+@media (max-width: 520px) { .legal { padding: 20px; } .info-page .legal .org { grid-template-columns: 1fr; gap: 0; } .legal .org dd { margin-bottom: 14px; } }

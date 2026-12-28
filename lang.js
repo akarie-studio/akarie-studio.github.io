@@ -6,7 +6,8 @@
   var want = (saved || (navigator.languages && navigator.languages[0]) || navigator.language || 'ja').toLowerCase().slice(0, 2) === 'ja' ? 'ja' : 'en';
   var fromSite = document.referrer.indexOf(location.origin + '/') === 0;
   var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
-  if (page === 'ja' && want === 'en' && !fromSite && !(nav && nav.type === 'back_forward')) { location.replace('en.html' + location.hash); return; }
+  var stay = document.documentElement.hasAttribute('data-stay');  // アプリやストアから開くページは、開いた言語のままにする
+  if (page === 'ja' && want === 'en' && !stay && !fromSite && !(nav && nav.type === 'back_forward')) { location.replace('en.html' + location.hash); return; }
   document.addEventListener('change', function (e) {
     if (e.target.id !== 'lang-select') return;
     var o = e.target.options[e.target.selectedIndex];
