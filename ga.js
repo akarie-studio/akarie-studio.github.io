@@ -1,4 +1,4 @@
-// 体験版を開いた数、始めた数、クリアしたステージを Google アナリティクスで数える。
+// 公式ページと体験版を開いた数、始めた数、クリアしたステージを Google アナリティクスで数える。
 // ID が空のとき、本物のページでないとき、日本の時間帯でない端末、「数えない」を選んだ端末では、何も読みこまず何も送らない。
 (function () {
   var ID = 'G-G4NCTE2KCS';  // 測定 ID（G-…）
@@ -40,6 +40,9 @@
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
     document.head.appendChild(s);
+
+    if (!/^\/maou\/play\//.test(location.pathname)) return;  // ここから下は体験版だけ
+    if (document.referrer.indexOf(location.origin + '/') === 0 && document.referrer.indexOf('/maou/play/') < 0) gtag('event', 'from_site');
 
     // ゲームの中には触らず、題名の画面が消えたことと、端末の記録のステージ数だけを見る
     var opened = function () {
