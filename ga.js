@@ -1,15 +1,35 @@
 // 体験版を開いた数、始めた数、クリアしたステージを Google アナリティクスで数える。
-// ID が空のとき、本物のページでないとき、ヨーロッパの時間帯の端末、「数えない」を選んだ端末では、何も読みこまず何も送らない。
+// ID が空のとき、本物のページでないとき、日本の時間帯でない端末、「数えない」を選んだ端末では、何も読みこまず何も送らない。
 (function () {
   var ID = 'G-G4NCTE2KCS';  // 測定 ID（G-…）
   try {
     var off = (location.search.match(/[?&]count=(on|off)\b/) || [])[1];
     if (off === 'off') localStorage.setItem('akarie-nocount', '1');
     if (off === 'on') localStorage.removeItem('akarie-nocount');
+    if (window.top !== window) return;
+    var note = function () { return document.getElementById('splash'); };
+    // 題名の画面に、何を送るかの説明へのリンクを出す（電気通信事業法の外部送信の決まり）
+    if (note()) {
+      var a = document.createElement('a'), label = function () {
+        var en = document.documentElement.lang === 'en';
+        a.textContent = en ? 'About analytics' : 'アクセス解析について';
+        a.href = '/maou/privacy/' + (en ? 'en.html' : '') + '#web';
+      };
+      a.target = '_blank'; a.rel = 'noopener'; a.id = 'ga-note';
+      a.style.cssText = 'position:fixed;z-index:10;left:calc(8px + env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));min-height:44px;display:flex;align-items:center;padding:0 8px;font-size:13px;color:#fff;text-decoration:underline;text-underline-offset:3px';
+      ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup', 'click', 'keydown'].forEach(function (t) {
+        a.addEventListener(t, function (e) { e.stopPropagation(); });
+      });
+      label(); document.body.appendChild(a);
+      var h = setInterval(function () {
+        var sp = note();
+        if (!sp || sp.classList.contains('out')) { clearInterval(h); a.remove(); } else label();
+      }, 200);
+    }
+    // 日本の時間帯の端末だけで数える（海外の同意の決まりにかからないように）
     var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-    if (!ID || location.hostname !== 'akarie-studio.github.io' || window.top !== window ||
-      localStorage.getItem('akarie-nocount') ||
-      /^(Europe|Arctic)\/|^Atlantic\/(Azores|Canary|Faroe|Madeira|Reykjavik)|^Asia\/(Nicosia|Famagusta)/.test(tz)) return;
+    if (!ID || location.hostname !== 'akarie-studio.github.io' ||
+      localStorage.getItem('akarie-nocount') || !/^(Asia\/Tokyo|Japan)$/.test(tz)) return;
 
     window.dataLayer = window.dataLayer || [];
     var gtag = function () { window.dataLayer.push(arguments); };
