@@ -2,6 +2,9 @@
 // ID が空のとき、本物のページでないとき、日本の時間帯でない端末、「数えない」を選んだ端末では、何も読みこまず何も送らない。
 (function () {
   var ID = 'G-G4NCTE2KCS';  // 測定 ID（G-…）
+  // 体験版が呼ぶ window.maouCount(名前, 値)。数えないときは何もしない。先に呼ばれた分は q にたまっている
+  var early = (window.maouCount && window.maouCount.q) || [];
+  window.maouCount = function () {};
   try {
     var off = (location.search.match(/[?&]count=(on|off)\b/) || [])[1];
     if (off === 'off') localStorage.setItem('akarie-nocount', '1');
@@ -43,6 +46,20 @@
 
     if (!/^\/maou\/play\//.test(location.pathname)) return;  // ここから下は体験版だけ
     if (document.referrer.indexOf(location.origin + '/') === 0 && document.referrer.indexOf('/maou/play/') < 0) gtag('event', 'from_site');
+
+    // 一覧にない名前と値は捨てる
+    var NAMES = 'tutorial_begin tutorial_complete tutorial_skip stage_start stage_end stage_quit daily_start daily_end revive_offer revive upgrade share_tap'.split(' ');
+    var NUM = ['stage', 'won', 'tries', 'pct', 'left', 'level'], STR = ['place', 'kind'];
+    window.maouCount = function (name, v) {
+      try {
+        if (NAMES.indexOf(name) < 0) return;
+        var p = {};
+        NUM.forEach(function (k) { if (v && (typeof v[k] === 'number' || typeof v[k] === 'boolean') && isFinite(v[k])) p[k] = +v[k]; });
+        STR.forEach(function (k) { if (v && typeof v[k] === 'string' && /^[\w-]{1,20}$/.test(v[k])) p[k] = v[k]; });
+        gtag('event', name, p);
+      } catch (e) {}
+    };
+    early.forEach(function (a) { window.maouCount(a[0], a[1]); });
 
     // ゲームの中には触らず、題名の画面が消えたことと、端末の記録のステージ数だけを見る
     var opened = function () {
