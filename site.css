@@ -300,5 +300,3 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .work .badges { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; margin-top: 14px; }
 .work .store { display: inline-block; line-height: 0; }
 .work .store img { height: 50px; width: auto; }
-.work .store.gplay { width: 167px; height: 50px; overflow: hidden; }
-.work .store.gplay img { height: 74px; margin: -12px 0 0 -12px; }
