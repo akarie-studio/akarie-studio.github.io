@@ -300,3 +300,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .work .badges { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; margin-top: 14px; }
 .work .store { display: inline-block; line-height: 0; }
 .work .store img { height: 50px; width: auto; }
+
+/* 魔王のストアのボタン */
+.maou-store { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+.maou-store .store { display: inline-block; line-height: 0; }
+.maou-store .store img { height: 50px; width: auto; }
+.panel .wrap > .maou-store { justify-content: center; margin-top: 0; }
+@media (max-width: 860px) { .hero-copy .maou-store { justify-content: center; } }

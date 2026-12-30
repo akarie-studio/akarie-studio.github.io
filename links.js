@@ -1,10 +1,8 @@
 // サイト全体のリンク。空文字 '' のあいだは「準備中」と表示されます。
 // 公開したら URL を入れるだけで、全ページのボタンが切り替わります。
-// 魔王のストア3つは、出し先が決まっていないためページから枠を外してあります（2026-12-27）。決まったら maou/ の「つづきについて」に枠を戻します。
+// 魔王の App Store と Google Play のボタンは、ここではなく maou/ とトップの HTML に直接書いてあります。
 window.AKARIE_LINKS = {
   demo: 'https://akarie-studio.github.io/maou/play/',  // 体験版（6ステージ）
-  appstore: '',  // 魔王が起きるまで App Store
-  gplay: '',     // 魔王が起きるまで Google Play
   steam: ''      // 魔王が起きるまで Steam
 };
 document.querySelectorAll('[data-link]').forEach(function (a) {
