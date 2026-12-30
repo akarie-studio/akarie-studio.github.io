@@ -183,7 +183,9 @@ h3 { font-weight: 800; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; position: absolute; right: 0; top: 10px; font-size: 1.4rem; color: var(--orange); }
 .faq details[open] summary::after { content: "−"; }
-.faq details p { margin: 0 0 14px; }
+.faq details[open] { padding-bottom: 20px; }
+.faq details p { margin: 0; }
+.faq details p + p { margin-top: 12px; }
 
 /* finale */
 .finale { background: linear-gradient(180deg, var(--sky2), var(--sky1)); padding: 70px 0 80px; text-align: center; }
