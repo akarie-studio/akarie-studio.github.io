@@ -17,9 +17,15 @@
         var en = document.documentElement.lang === 'en';
         a.textContent = en ? 'About analytics' : 'アクセス解析について';
         a.href = '/maou/privacy/' + (en ? 'en.html' : '') + '#web';
+        // 言葉のボタンは縦長の画面で右上、横長で左上に出る。重ならないよう反対側に置く
+        var left = [].some.call(document.querySelectorAll('button'), function (x) {
+          var r = x.getBoundingClientRect();
+          return /^\s*(English|日本語)\s*$/.test(x.textContent) && r.width && r.left < innerWidth / 2;
+        }), gap = function (s) { return 'calc(8px + env(safe-area-inset-' + s + ',0px))'; };
+        a.style.left = left ? 'auto' : gap('left'); a.style.right = left ? gap('right') : 'auto';
       };
       a.target = '_blank'; a.rel = 'noopener'; a.id = 'ga-note';
-      a.style.cssText = 'position:fixed;z-index:10;left:calc(8px + env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));min-height:44px;display:flex;align-items:center;padding:0 8px;font-size:13px;color:#fff;text-decoration:underline;text-underline-offset:3px';
+      a.style.cssText = 'position:fixed;z-index:10;top:calc(10px + env(safe-area-inset-top,0px));min-height:44px;display:flex;align-items:center;padding:0 8px;font-size:13px;color:#fff;text-decoration:underline;text-underline-offset:3px';
       ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup', 'click', 'keydown'].forEach(function (t) {
         a.addEventListener(t, function (e) { e.stopPropagation(); });
       });
