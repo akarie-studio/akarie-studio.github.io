@@ -86,7 +86,7 @@ ruby rt { font-size: .5em; font-weight: 500; }
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 24px; }
   .hero h1 img { margin: 0 auto; }
-  .cta, .chips { justify-content: center; }
+  .cta, .chips, .work .badges { justify-content: center; }
   .hill { height: 120px; }
 }
 
@@ -295,3 +295,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .legal a { color: var(--orange-d); }
 .info-page .legal .org { margin-top: 20px; grid-template-columns: 11em 1fr; gap: 12px 20px; line-height: 1.8; }
 @media (max-width: 520px) { .legal { padding: 20px; } .info-page .legal .org { grid-template-columns: 1fr; gap: 0; } .legal .org dd { margin-bottom: 14px; } }
+
+/* store badges (same height, side by side) */
+.work .badges { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; margin-top: 14px; }
+.work .store { display: inline-block; line-height: 0; }
+.work .store img { height: 50px; width: auto; }
+.work .store.gplay { width: 167px; height: 50px; overflow: hidden; }
+.work .store.gplay img { height: 74px; margin: -12px 0 0 -12px; }
